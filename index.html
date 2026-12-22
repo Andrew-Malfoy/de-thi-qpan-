@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ĐỀ ÔN TẬP & THI THỬ GDQPAN 12 - HỌC KÌ I</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              200: '#bcccdc',
+              300: '#9fb3c8',
+              400: '#829ab1',
+              500: '#627d98',
+              600: '#486581',
+              700: '#334e68',
+              800: '#243b53',
+              900: '#102a43',
+            },
+            army: {
+              50: '#f2f5f2',
+              100: '#e1e8e0',
+              500: '#4d6b53',
+              600: '#3d5642',
+              700: '#2f4333',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0f4f8;
+      color: #102a43;
+    }
+    /* Custom scrollbar for question grid */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #9fb3c8;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #627d98;
+    }
+    .option-card {
+      transition: all 0.2s ease;
+    }
+    .option-card:hover:not(.disabled-opt) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px -1px rgba(16, 42, 67, 0.08);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="confirmGoHome()">
+        <div class="w-10 h-10 rounded-xl bg-army-500 flex items-center justify-center shadow-inner border border-army-100/30">
+          <!-- Star SVG Icon -->
+          <svg class="w-6 h-6 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base md:text-lg font-bold tracking-tight leading-tight">
+            ĐỀ ÔN TẬP & THI THỬ GDQPAN 12
+          </h1>
+          <p class="text-[11px] sm:text-xs text-navy-200 font-medium">HỌC KÌ I • 40 CÂU TRẮC NGHIỆM • THANG ĐIỂM 10</p>
+        </div>
+      </div>
+
+      <!-- Timer & Mode Badge (Visible in Quiz Mode) -->
+      <div id="headerControls" class="hidden flex items-center space-x-3">
+        <div id="timerBox" class="hidden flex items-center space-x-2 bg-navy-800 border border-navy-600 px-3 py-1.5 rounded-lg text-sm font-bold text-amber-300 shadow-inner">
+          <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timerText">45:00</span>
+        </div>
+        <button onclick="confirmGoHome()" class="px-3 py-1.5 rounded-lg bg-navy-700 hover:bg-navy-600 text-xs sm:text-sm font-medium transition border border-navy-500">
+          Trang chủ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="homeScreen" class="animate-fade-in">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-army-100 text-army-700 text-xs font-bold tracking-wide uppercase mb-3 border border-army-500/20">
+          Hệ thống thi trắc nghiệm trực tuyến
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight mb-4">
+          HỆ THỐNG ÔN TẬP & THI THỬ <span class="text-army-600">GDQPAN LỚP 12</span>
+        </h2>
+        <p class="text-sm sm:text-base text-navy-600 leading-relaxed">
+          Hệ thống gồm đầy đủ <strong>40 câu hỏi trắc nghiệm</strong> chuẩn kiến thức Học kì I. 
+          Mỗi lần bắt đầu làm bài, thứ tự câu hỏi và các đáp án <strong>A, B, C, D</strong> sẽ được <strong>tự động xáo trộn ngẫu nhiên</strong> để giúp bạn nắm vững bản chất kiến thức, chống học vẹt.
+        </p>
+      </div>
+
+      <!-- Mode Selection Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-10">
+        <!-- Mode 1: Practice -->
+        <div class="bg-white rounded-2xl shadow-sm border border-navy-200 p-6 sm:p-8 flex flex-col justify-between hover:shadow-lg hover:border-army-500 transition duration-200">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-5 border border-emerald-200">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-2">Chế độ 1: Thi thử (Luyện tập)</h3>
+            <p class="text-sm text-navy-600 mb-5 leading-relaxed">
+              Phù hợp để ôn bài và ghi nhớ kiến thức sâu. Khi bạn chọn đáp án, hệ thống sẽ báo ngay <strong class="text-emerald-600">Đúng</strong> hoặc <strong class="text-red-600">Sai</strong> kèm theo lời giải thích chi tiết.
+            </p>
+            <ul class="space-y-2.5 text-sm text-navy-700 mb-8">
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-emerald-600 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Không giới hạn thời gian làm bài
+              </li>
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-emerald-600 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Hiện đáp án đúng & giải thích ngay lập tức
+              </li>
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-emerald-600 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Xáo trộn ngẫu nhiên câu hỏi & đáp án A, B, C, D
+              </li>
+            </ul>
+          </div>
+          <button onclick="startQuiz('practice')" class="w-full py-3.5 px-5 rounded-xl bg-army-600 hover:bg-army-700 text-white font-bold text-sm sm:text-base shadow-sm hover:shadow transition flex items-center justify-center space-x-2">
+            <span>Bắt đầu Thi thử</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+
+        <!-- Mode 2: Real Exam -->
+        <div class="bg-white rounded-2xl shadow-sm border border-navy-200 p-6 sm:p-8 flex flex-col justify-between hover:shadow-lg hover:border-navy-600 transition duration-200">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-navy-50 text-navy-800 flex items-center justify-center mb-5 border border-navy-200">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-2">Chế độ 2: Thi thật (45 phút)</h3>
+            <p class="text-sm text-navy-600 mb-5 leading-relaxed">
+              Mô phỏng kỳ thi chính thức trên máy tính với đồng hồ đếm ngược <strong>45:00 phút</strong>. Nộp bài xong mới chấm điểm và mở khóa đáp án chi tiết từng câu.
+            </p>
+            <ul class="space-y-2.5 text-sm text-navy-700 mb-8">
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-navy-700 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Đếm ngược 45 phút, tự động nộp khi hết giờ
+              </li>
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-navy-700 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Thang điểm 10 (mỗi câu đúng đạt 0.25 điểm)
+              </li>
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-navy-700 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Xem lại chi tiết đúng/sai & giải thích sau khi nộp
+              </li>
+            </ul>
+          </div>
+          <button onclick="startQuiz('exam')" class="w-full py-3.5 px-5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm sm:text-base shadow-sm hover:shadow transition flex items-center justify-center space-x-2">
+            <span>Bắt đầu Thi thật (45 phút)</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Info Strip -->
+      <div class="max-w-4xl mx-auto bg-navy-900/5 border border-navy-200 rounded-xl p-4 sm:p-5 flex flex-wrap justify-around gap-4 text-center">
+        <div>
+          <p class="text-2xl font-extrabold text-navy-900">40</p>
+          <p class="text-xs font-medium text-navy-600 uppercase tracking-wide">Câu hỏi trắc nghiệm</p>
+        </div>
+        <div>
+          <p class="text-2xl font-extrabold text-navy-900">10.0</p>
+          <p class="text-xs font-medium text-navy-600 uppercase tracking-wide">Thang điểm chuẩn</p>
+        </div>
+        <div>
+          <p class="text-2xl font-extrabold text-navy-900">0.25</p>
+          <p class="text-xs font-medium text-navy-600 uppercase tracking-wide">Điểm / mỗi câu</p>
+        </div>
+        <div>
+          <p class="text-2xl font-extrabold text-navy-900">45'</p>
+          <p class="text-xs font-medium text-navy-600 uppercase tracking-wide">Thời gian thi thật</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="quizScreen" class="hidden animate-fade-in">
+      <!-- Result Summary Banner (Shown after submitting in Exam mode or finishing Practice) -->
+      <div id="resultBanner" class="hidden mb-6 bg-white rounded-2xl shadow-sm border border-navy-200 p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center space-x-5">
+            <div class="w-20 h-20 rounded-2xl bg-navy-900 text-white flex flex-col items-center justify-center shadow-md flex-shrink-0">
+              <span class="text-xs text-navy-200 font-medium uppercase">Điểm số</span>
+              <span id="finalScoreText" class="text-2xl font-extrabold text-amber-300">0.00</span>
+            </div>
+            <div>
+              <h3 id="resultHeading" class="text-xl font-bold text-navy-900 mb-1">Kết quả bài làm</h3>
+              <p id="resultSubtext" class="text-sm text-navy-600 mb-2">Bạn đã hoàn thành bài kiểm tra.</p>
+              <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Đúng: <span id="statCorrect">0</span></span>
+                <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800">Sai: <span id="statWrong">0</span></span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Chưa làm: <span id="statUnanswered">0</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 w-full md:w-auto">
+            <button onclick="restartSameMode()" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-army-600 hover:bg-army-700 text-white font-semibold text-sm transition shadow-sm">
+              Làm lại (Xáo trộn đề mới)
+            </button>
+            <button onclick="goHome()" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-navy-100 hover:bg-navy-200 text-navy-800 font-semibold text-sm transition">
+              Về trang chủ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout: Question Area + Sidebar -->
+      <div class="flex flex-col-reverse lg:flex-row gap-6 items-start">
+        
+        <!-- Left: Active Question Card -->
+        <div class="w-full lg:w-3/4 bg-white rounded-2xl shadow-sm border border-navy-200 overflow-hidden">
+          <!-- Card Header -->
+          <div class="bg-navy-50 border-b border-navy-200 px-5 sm:px-6 py-4 flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center space-x-2.5">
+              <span id="currentQBadge" class="px-3 py-1 rounded-lg bg-navy-800 text-white text-xs sm:text-sm font-bold">Câu 1 / 40</span>
+              <span id="modeBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800">Thi thử (Luyện tập)</span>
+            </div>
+            <span class="text-xs font-medium text-navy-500">0.25 điểm / câu</span>
+          </div>
+
+          <!-- Question Body -->
+          <div class="p-5 sm:p-8">
+            <h3 id="questionText" class="text-base sm:text-lg md:text-xl font-bold text-navy-900 leading-relaxed mb-6">
+              Đang tải câu hỏi...
+            </h3>
+
+            <!-- Options List -->
+            <div id="optionsContainer" class="space-y-3">
+              <!-- Options injected via JS -->
+            </div>
+
+            <!-- Explanation Box -->
+            <div id="explanationBox" class="hidden mt-6 p-4 sm:p-5 rounded-xl border animate-fade-in">
+              <div class="flex items-start space-x-3">
+                <div id="explanationIcon" class="flex-shrink-0 mt-0.5"></div>
+                <div class="text-sm leading-relaxed">
+                  <p id="explanationTitle" class="font-bold mb-1"></p>
+                  <p id="explanationText" class="text-navy-800"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div class="bg-navy-50 border-t border-navy-200 px-5 sm:px-6 py-4 flex items-center justify-between gap-3 flex-wrap">
+            <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-navy-100 text-navy-800 font-semibold text-sm border border-navy-300 transition flex items-center space-x-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              <span>Câu trước</span>
+            </button>
+
+            <button id="submitBtnBottom" onclick="confirmSubmit()" class="px-5 py-2.5 rounded-xl bg-army-600 hover:bg-army-700 text-white font-bold text-sm transition shadow-sm">
+              Nộp bài
+            </button>
+
+            <button id="nextBtn" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold text-sm transition flex items-center space-x-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+              <span>Câu tiếp theo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Question Palette Sidebar -->
+        <aside class="w-full lg:w-1/4 bg-white rounded-2xl shadow-sm border border-navy-200 p-4 sm:p-5 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-bold text-navy-900 text-sm sm:text-base">Danh sách câu hỏi</h4>
+            <span id="progressText" class="text-xs font-bold px-2 py-0.5 rounded bg-navy-100 text-navy-700">0/40</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full bg-navy-100 rounded-full h-2 mb-4 overflow-hidden">
+            <div id="progressBar" class="bg-army-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- Grid of 40 Questions -->
+          <div id="questionGrid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-56 lg:max-h-96 overflow-y-auto custom-scroll pr-1 mb-4">
+            <!-- Buttons injected via JS -->
+          </div>
+
+          <!-- Legend -->
+          <div class="border-t border-navy-100 pt-3 grid grid-cols-2 gap-y-2 text-[11px] font-medium text-navy-600">
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 rounded bg-white border border-navy-300 inline-block"></span>
+              <span>Chưa làm</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 rounded bg-navy-700 inline-block"></span>
+              <span>Đã chọn</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+              <span>Đúng</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span class="w-3 h-3 rounded bg-red-500 inline-block"></span>
+              <span>Sai</span>
+            </div>
+          </div>
+
+          <button id="submitBtnSidebar" onclick="confirmSubmit()" class="mt-4 w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition shadow-sm">
+            Nộp bài ngay
+          </button>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal (No alert/confirm) -->
+  <div id="modalOverlay" class="hidden fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 animate-fade-in">
+      <div class="flex items-center space-x-3 mb-3">
+        <div id="modalIconWrap" class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        </div>
+        <h3 id="modalTitle" class="text-lg font-bold text-navy-900">Xác nhận</h3>
+      </div>
+      <p id="modalMessage" class="text-sm text-navy-600 leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-end space-x-3">
+        <button id="modalCancelBtn" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-navy-100 hover:bg-navy-200 text-navy-800 text-sm font-semibold transition">
+          Hủy bỏ
+        </button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold transition shadow-sm">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-navy-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-navy-500">
+      Hệ thống Ôn tập & Thi thử GDQPAN 12 - Học kì I • Tự động xáo trộn câu hỏi & đáp án chống học vẹt.
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Dữ liệu gốc 40 câu hỏi GDQPAN 12
+    const RAW_QUESTIONS = [
+      {
+        id: 1,
+        question: "Theo Từ điển thuật ngữ quân sự, chiến lược “diễn biến hoà bình” được tiến hành nhằm mục đích lật đổ chế độ chính trị của các nước tiến bộ, trước hết là các nước xã hội chủ nghĩa từ bên trong bằng biện pháp nào là chủ yếu?",
+        options: [
+          "Biện pháp phi vũ trang.",
+          "Biện pháp phi quân sự.",
+          "Biện pháp bao vây cấm vận.",
+          "Biện pháp bạo loạn lật đổ."
+        ],
+        correctIndex: 1,
+        explanation: "Theo Từ điển thuật ngữ quân sự, chiến lược “diễn biến hòa bình” sử dụng các biện pháp phi quân sự là chủ yếu (kết hợp răn đe quân sự) do chủ nghĩa đế quốc và các thế lực phản động tiến hành nhằm lật đổ chế độ chính trị của các nước tiến bộ từ bên trong."
+      },
+      {
+        id: 2,
+        question: "Lực lượng nào trực tiếp tiến hành bạo loạn lật đổ chống phá cách mạng Việt Nam?",
+        options: [
+          "Các tổ chức phi chính phủ, lực lượng phản động, các thế lực lưu vong ở nước ngoài.",
+          "Lực lượng phản động, đối lập trong nước, câu kết với nước ngoài, các cơ quan truyền thông, báo chí độc lập ở nước ngoài.",
+          "Lực lượng phản động, li khai, đối lập trong nước hoặc câu kết với nước ngoài.",
+          "Các tổ chức phi chính phủ, lực lượng phản động, li khai, đòi tự trị."
+        ],
+        correctIndex: 2,
+        explanation: "Bạo loạn lật đổ là hành động chống phá bằng bạo lực có tổ chức do lực lượng phản động, li khai, đối lập trong nước tiến hành hoặc có sự câu kết, hỗ trợ từ bên ngoài."
+      },
+      {
+        id: 3,
+        question: "Hành động chống phá bằng bạo lực, có tổ chức nhằm gây rối loạn an ninh chính trị, trật tự an toàn xã hội hoặc lật đổ chính quyền (ở địa phương hoặc Trung ương) được gọi là gì?",
+        options: [
+          "Chiến lược “diễn biến hoà bình”.",
+          "Chiến tranh tâm lí.",
+          "Xung đột vũ trang biên giới.",
+          "Bạo loạn lật đổ."
+        ],
+        correctIndex: 3,
+        explanation: "Đây là khái niệm chuẩn của bạo loạn lật đổ (chống phá bằng bạo lực, có tổ chức)."
+      },
+      {
+        id: 4,
+        question: "Vì sao nói chiến lược “diễn biến hoà bình” tạo điều kiện, thời cơ cho bạo loạn lật đổ diễn ra?",
+        options: [
+          "Vì “diễn biến hoà bình” làm mâu thuẫn nội bộ, suy yếu từ bên trong, chuẩn bị về tư tưởng, tổ chức, lực lượng.",
+          "Vì “diễn biến hoà bình” là hệ quả của bạo loạn lật đổ, làm cho bạo loạn lật đổ diễn ra mạnh mẽ và nhanh chóng.",
+          "Vì “diễn biến hoà bình” là mặt trận xung kích, tạo điều kiện cho bạo loạn lật đổ chuẩn bị thời cơ để diễn ra nhanh chóng, quyết liệt.",
+          "Vì “diễn biến hoà bình” buộc chính quyền cách mạng bị suy yếu, dẫn đến mâu thuẫn, tạo thời cơ cho bạo loạn lật đổ diễn ra."
+        ],
+        correctIndex: 0,
+        explanation: "“Diễn biến hòa bình” là quá trình làm suy yếu từ bên trong về chính trị, tư tưởng, kinh tế, tổ chức..., từ đó tạo ra mâu thuẫn nội bộ và chuẩn bị lực lượng, thời cơ để bạo loạn lật đổ nổ ra."
+      },
+      {
+        id: 5,
+        question: "Trong mối quan hệ biện chứng giữa chiến lược “diễn biến hoà bình” và bạo loạn lật đổ, bạo loạn lật đổ giữ vai trò như thế nào đối với “diễn biến hoà bình”?",
+        options: [
+          "Là phương thức duy nhất thay thế hoàn toàn các hoạt động phi quân sự, làm cho “diễn biến hoà bình” diễn ra nhanh, mạnh hơn.",
+          "Là hành động vũ trang nhằm chống phá chính quyền và nhân dân, là kết quả cuối cùng của “diễn biến hoà bình”.",
+          "Là hệ quả của “diễn biến hoà bình”, cơ sở xã hội để thúc đẩy “diễn biến hoà bình” diễn ra nhanh, mạnh hơn.",
+          "Là biện pháp vũ trang nhằm cô lập quốc gia trên trường quốc tế, đi trước để chuẩn bị tổ chức, tư tưởng và lực lượng."
+        ],
+        correctIndex: 2,
+        explanation: "Bạo loạn lật đổ là hệ quả của chiến lược “diễn biến hòa bình” và ngược lại, khi bạo loạn xảy ra lại tạo cơ sở xã hội thúc đẩy “diễn biến hòa bình” diễn ra nhanh và mạnh hơn."
+      },
+      {
+        id: 6,
+        question: "Âm mưu tối độc của các thế lực thù địch khi thực hiện chiến lược “diễn biến hoà bình” đối với cách mạng Việt Nam là gì?",
+        options: [
+          "Xoá bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam, xoá bỏ chế độ xã hội chủ nghĩa, lái nước ta theo con đường tư bản chủ nghĩa.",
+          "Xoá bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam, xoá bỏ tư tưởng Hồ Chí Minh và ngăn cản quá trình hội nhập quốc tế của Việt Nam.",
+          "Xoá bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam, xoá bỏ chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh, gây chia rẽ, mất đoàn kết nội bộ dân tộc.",
+          "Xoá bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam, làm suy giảm bản sắc văn hoá dân tộc, ảnh hưởng đến quốc phòng an ninh và đối ngoại."
+        ],
+        correctIndex: 0,
+        explanation: "Mục tiêu chiến lược tối hậu (âm mưu tối độc) của các thế lực thù địch là xóa bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam, xóa bỏ chế độ XHCN và lái nước ta đi theo quỹ đạo tư bản chủ nghĩa."
+      },
+      {
+        id: 7,
+        question: "Trên lĩnh vực chính trị, thủ đoạn của các thế lực thù địch trong chiến lược “diễn biến hoà bình” là từng bước xoá bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam, tiến tới thực hiện điều gì?",
+        options: [
+          "“Đa đảng đối lập, phi chính trị hóa quân đội”.",
+          "“Đa nguyên chính trị, đa đảng đối lập”.",
+          "“Phi chính trị hoá toàn bộ bộ máy nhà nước”.",
+          "“Đa đảng đối lập”, phi chính trị trên lĩnh vực quân sự, an ninh."
+        ],
+        correctIndex: 1,
+        explanation: "Trên lĩnh vực chính trị, thủ đoạn quen thuộc của chúng là đòi thực hiện “đa nguyên chính trị, đa đảng đối lập” để làm mất vai trò lãnh đạo duy nhất của Đảng Cộng sản Việt Nam."
+      },
+      {
+        id: 8,
+        question: "Trên lĩnh vực văn hoá, các thế lực thù địch tìm cách du nhập lối sống tư sản vào nước ta nhằm mục đích tạo ra điều gì ở thế hệ trẻ?",
+        options: [
+          "Một thế hệ thụ động, thiếu kĩ năng hội nhập kinh tế quốc tế, đua đòi, sống buông thả, hưởng lạc.",
+          "Một thế hệ chỉ quan tâm đến các hoạt động giải trí, ăn chơi và lối sống thực dụng, buông thả.",
+          "Một thế hệ tách rời khỏi các hoạt động của xã hội, chạy theo các trào lưu của thế giới bên ngoài, sống buông thả, đua đòi.",
+          "Một thế hệ có lối sống ăn chơi, thực dụng, vụ lợi, vị kỉ, đua đòi, hưởng lạc, mất gốc."
+        ],
+        correctIndex: 3,
+        explanation: "Trên lĩnh vực văn hóa, các thế lực thù địch du nhập lối sống tư sản, văn hóa phẩm độc hại nhằm biến thế hệ trẻ thành lớp người có lối sống ăn chơi, thực dụng, vụ lợi, vị kỉ, đua đòi, hưởng lạc, mất gốc, quay lưng lại với truyền thống dân tộc."
+      },
+      {
+        id: 9,
+        question: "Ý đồ thâm độc của các thế lực thù địch khi đòi “phi chính trị hoá” Quân đội nhân dân và Công an nhân dân Việt Nam là gì?",
+        options: [
+          "Giảm bớt lực lượng chiến đấu và hạn chế trang bị vũ khí tối tân, hiện đại.",
+          "Tách lực lượng vũ trang khỏi sự lãnh đạo của Đảng Cộng sản.",
+          "Làm cho quân đội tách khỏi sự quản lý, điều hành của Bộ trưởng Bộ Quốc phòng; lực lượng Công an tách khỏi sự chỉ huy, lãnh đạo của Bộ trưởng Bộ Công an.",
+          "Hạn chế sự phối hợp giữa lực lượng vũ trang với chính quyền địa phương."
+        ],
+        correctIndex: 1,
+        explanation: "Đòi “phi chính trị hóa” lực lượng vũ trang nhằm vô hiệu hóa, tách Quân đội và Công an khỏi sự lãnh đạo tuyệt đối, trực tiếp về mọi mặt của Đảng Cộng sản Việt Nam."
+      },
+      {
+        id: 10,
+        question: "Vì sao các thế lực thù địch thường lợi dụng vấn đề dân tộc, tôn giáo làm “ngòi nổ” để thực hiện “diễn biến hoà bình”, bạo loạn lật đổ?",
+        options: [
+          "Vì đây là lĩnh vực dễ kích động tâm lí, tạo điểm nóng gây mất ổn định chính trị – xã hội và lấy cớ vu cáo Việt Nam “vi phạm nhân quyền”.",
+          "Vì đồng bào các dân tộc thiểu số và tín đồ tôn giáo ít tiếp cận thông tin chính thống, chưa hiểu rõ các chủ trương, chính sách của Đảng.",
+          "Vì các thế lực thù địch coi vấn đề dân tộc, tôn giáo là nội dung dễ lợi dụng, Việt Nam là nước có nhiều dân tộc thiểu số.",
+          "Vì các vùng dân tộc, tôn giáo ít tập trung các trụ sở, cơ quan của Nhà nước, chính quyền và các tổ chức đoàn thể."
+        ],
+        correctIndex: 0,
+        explanation: "Vấn đề dân tộc, tôn giáo rất nhạy cảm, dễ bị lợi dụng để kích động tâm lý, gây chia rẽ khối đại đoàn kết, tạo điểm nóng mất ổn định và lấy cớ can thiệp, vu cáo Việt Nam “vi phạm nhân quyền”."
+      },
+      {
+        id: 11,
+        question: "Trên mạng xã hội xuất hiện một bài viết cắt ghép hình ảnh lực lượng chức năng đang giải quyết vi phạm trật tự đô thị kèm dòng chú thích “chính quyền đàn áp người dân”. Bản chất của hành vi này là gì?",
+        options: [
+          "Phản ánh khách quan những thiếu sót trong công tác quản lí xã hội ở cơ sở, lợi dụng an ninh mạng để tung tin sai sự thật.",
+          "Thực hiện quyền tự do ngôn luận của công dân trên không gian mạng, phản ánh đúng thực trạng quản lí xã hội.",
+          "Lợi dụng mạng xã hội tung tin bịa đặt, sai sự thật, chia rẽ khối đại đoàn kết toàn dân tộc.",
+          "Lợi dụng công nghệ tung tin bịa đặt, sai sự thật nhằm thu hút tương tác trên Internet, tăng lượt like, tương tác."
+        ],
+        correctIndex: 2,
+        explanation: "Việc cắt ghép hình ảnh và gán ghép thông tin sai lệch nhằm kích động chống đối chính quyền, chia rẽ nhân dân với Đảng, Nhà nước và lực lượng chức năng."
+      },
+      {
+        id: 12,
+        question: "Một số đối tượng lợi dụng hoạt động đầu tư nước ngoài để gây sức ép, kìm hãm kinh tế nhà nước, thúc đẩy tư nhân hoá toàn diện. Hành vi này thuộc thủ đoạn chống phá trên lĩnh vực nào?",
+        options: [
+          "Lĩnh vực chính trị - kinh tế.",
+          "Lĩnh vực kinh tế - quốc phòng.",
+          "Lĩnh vực tư tưởng – văn hóa.",
+          "Lĩnh vực kinh tế."
+        ],
+        correctIndex: 3,
+        explanation: "Các hoạt động lợi dụng đầu tư, viện trợ kinh tế để gây sức ép chuyển hóa nền kinh tế thị trường định hướng XHCN sang tư bản chủ nghĩa thuộc thủ đoạn chống phá trên lĩnh vực kinh tế."
+      },
+      {
+        id: 13,
+        question: "Nhận định nào sau đây phản ánh chính xác nhất mối quan hệ giữa các thủ đoạn phi vũ trang và thủ đoạn dùng quân sự để răn đe, sẵn sàng can thiệp trong chiến lược “Diễn biến hòa bình”?",
+        options: [
+          "Thủ đoạn quân sự luôn đóng vai trò chủ chốt, đầu tiên trong chiến lược “diễn biến hòa bình”, các thủ đoạn phi vũ trang chỉ mang tính chất hỗ trợ.",
+          "Khi đã sử dụng biện pháp ngoại giao, dùng quân sự răn đe thì các thủ đoạn phi vũ trang sẽ tự động chấm dứt và ổn định trở lại.",
+          "Thủ đoạn phi vũ trang giữ vai trò làm nền tảng, gây mất ổn định từ bên trong; yếu tố quân sự sẵn sàng can thiệp khi bị các lực lượng khác tác động.",
+          "Thủ đoạn phi vũ trang là cơ sở, điều kiện để thực hiện các hoạt động quân sự nhằm răn đe, sẵn sàng can thiệp khi có chiến tranh xảy ra."
+        ],
+        correctIndex: 2,
+        explanation: "Trong “diễn biến hòa bình”, thủ đoạn phi vũ trang/phi quân sự đóng vai trò chủ yếu, nền tảng làm suy yếu từ bên trong, còn quân sự đóng vai trò răn đe, sẵn sàng can thiệp khi có thời cơ hoặc khi bạo loạn nổ ra."
+      },
+      {
+        id: 14,
+        question: "Lĩnh vực dân tộc, tôn giáo được các thế lực thù địch xác định có mục đích và vai trò như thế nào trong chiến lược “diễn biến hòa bình”?",
+        options: [
+          "Lấy dân tộc, tôn giáo làm mũi nhọn.",
+          "Lợi dụng dân tộc, tôn giáo làm ngòi nổ.",
+          "Lấy dân tộc, tôn giáo làm đối tượng hàng đầu để cô lập tất cả các lĩnh vực.",
+          "Lợi dụng dân tộc, tôn giáo để cô lập, gây mất ổn định chính trị tại địa phương."
+        ],
+        correctIndex: 1,
+        explanation: "Các thế lực thù địch luôn xác định lợi dụng vấn đề dân tộc, tôn giáo làm “ngòi nổ” để kích động bạo loạn, gây mất ổn định chính trị - xã hội."
+      },
+      {
+        id: 15,
+        question: "Việc các thế lực thù địch kích động, dụ dỗ, lôi kéo người dân tụ tập, biểu tình chống chính quyền được thể hiện ở giai đoạn nào của thủ đoạn bạo loạn lật đổ?",
+        options: [
+          "Kết quả của bạo loạn.",
+          "Chuẩn bị lực lượng, nhân lực.",
+          "Chờ thời cơ tiến hành bạo loạn.",
+          "Tiến hành bạo loạn."
+        ],
+        correctIndex: 1,
+        explanation: "Kích động, dụ dỗ, lôi kéo người dân tham gia là bước tập hợp, chuẩn bị lực lượng trước khi bùng phát hành động bạo loạn chính thức."
+      },
+      {
+        id: 16,
+        question: "Để hình thành khả năng “miễn nhiễm”, nâng cao “sức đề kháng” của xã hội trong phòng, chống chiến lược “diễn biến hoà bình”, bạo loạn lật đổ, giải pháp nào cần được chú trọng thực hiện nhất?",
+        options: [
+          "Tuyên truyền, giáo dục quan điểm, đường lối, chủ trương của Đảng, chính sách, pháp luật của Nhà nước cho toàn dân.",
+          "Tiến hành các cuộc đấu tranh phải tích cực, thường xuyên và lâu dài, toàn diện trên tất cả các lĩnh vực.",
+          "Phát huy sức mạnh tổng hợp của lực lượng vũ trang, của toàn dân và sự chỉ đạo, điều hành của cơ quan quân sự địa phương.",
+          "Tập trung xây dựng lực lượng quân đội địa phương, nâng cao đời sống cho nhân dân, mở rộng hợp tác và giao lưu quốc tế."
+        ],
+        correctIndex: 0,
+        explanation: "Tuyên truyền, giáo dục nâng cao nhận thức về đường lối của Đảng, chính sách pháp luật của Nhà nước giúp nhân dân có bản lĩnh chính trị vững vàng, tạo khả năng “miễn nhiễm” và “sức đề kháng” trước các luận điệu xuyên tạc."
+      },
+      {
+        id: 17,
+        question: "Lực lượng nào sau đây KHÔNG thuộc thành phần của lực lượng vũ trang địa phương?",
+        options: [
+          "Bộ đội địa phương và Dân quân tự vệ.",
+          "Lực lượng dự bị động viên.",
+          "Các quân đoàn chủ lực cơ động của Bộ Quốc phòng.",
+          "Bộ đội biên phòng ở các địa phương biên giới và Công an cấp tỉnh, cấp xã."
+        ],
+        correctIndex: 2,
+        explanation: "Các quân đoàn chủ lực cơ động của Bộ Quốc phòng thuộc lực lượng chủ lực, không thuộc lực lượng vũ trang địa phương."
+      },
+      {
+        id: 18,
+        question: "Lực lượng vũ trang quần chúng không thoát li sản xuất, công tác, được tổ chức ở cơ quan nhà nước, tổ chức chính trị, đơn vị sự nghiệp, tổ chức kinh tế được gọi là gì?",
+        options: [
+          "Dân quân tự vệ.",
+          "Công an cấp xã.",
+          "Bộ đội địa phương.",
+          "Lực lượng dự bị động viên."
+        ],
+        correctIndex: 0,
+        explanation: "Dân quân tự vệ là lực lượng vũ trang quần chúng không thoát li sản xuất, công tác (trong đó Tự vệ được tổ chức ở các cơ quan nhà nước, tổ chức chính trị, đơn vị sự nghiệp, tổ chức kinh tế)."
+      },
+      {
+        id: 19,
+        question: "Trong tác chiến bảo vệ địa phương, lực lượng nào giữ vai trò làm nòng cốt trong chiến tranh nhân dân địa phương và là lực lượng cơ động chủ yếu trên địa bàn địa phương?",
+        options: [
+          "Lực lượng dự bị động viên.",
+          "Bộ đội địa phương.",
+          "Công an cấp xã.",
+          "Lực lượng dân quân tự vệ."
+        ],
+        correctIndex: 1,
+        explanation: "Bộ đội địa phương là lực lượng nòng cốt của chiến tranh nhân dân địa phương, có khả năng cơ động chủ yếu trên địa bàn địa phương."
+      },
+      {
+        id: 20,
+        question: "Vai trò chính của lực lượng dự bị động viên trong hệ thống lực lượng vũ trang địa phương là gì?",
+        options: [
+          "Chuyên trách quản lí, bảo vệ chủ quyền, an ninh biên giới quốc gia và bổ sung quân số dự bị động viên sẵn sàng tham gia chiến đấu.",
+          "Thay thế hoàn toàn bộ đội chủ lực trong các chiến dịch tiến công quy mô lớn ở cấp địa phương.",
+          "Phối hợp cùng Dân quân tự vệ để bổ sung con người và phương tiện dự bị, đảm bảo an ninh chính trị địa phương trong thời bình.",
+          "Đăng kí, quản lí và sắp xếp quân nhân dự bị, phương tiện kĩ thuật dự bị để sẵn sàng bổ sung cho lực lượng thường trực của Quân đội."
+        ],
+        correctIndex: 3,
+        explanation: "Lực lượng dự bị động viên bao gồm quân nhân dự bị và phương tiện kỹ thuật dự bị được đăng ký, quản lý, sắp xếp để sẵn sàng động viên bổ sung cho lực lượng thường trực khi cần."
+      },
+      {
+        id: 21,
+        question: "Nhân tố nào quyết định sự ra đời, trưởng thành, phát triển và bản chất cách mạng của lực lượng vũ trang địa phương?",
+        options: [
+          "Sự thống lĩnh, điều hành của Bộ trưởng Bộ Quốc phòng.",
+          "Sự lãnh đạo của Đảng Cộng sản Việt Nam.",
+          "Sự chỉ đạo, quản lí tập trung của Thủ tướng Chính Phủ.",
+          "Sự phối hợp điều hành, quản lí trong thực hiện nhiệm vụ giữa Bộ Quốc phòng và Bộ Công an."
+        ],
+        correctIndex: 1,
+        explanation: "Sự lãnh đạo tuyệt đối, trực tiếp về mọi mặt của Đảng Cộng sản Việt Nam là nhân tố quyết định sự ra đời, trưởng thành, chiến thắng và bản chất cách mạng của lực lượng vũ trang nhân dân nói chung và LLVT địa phương nói riêng."
+      },
+      {
+        id: 22,
+        question: "Cội nguồn sức mạnh giúp lực lượng vũ trang địa phương chiến đấu và chiến thắng mọi kẻ thù xâm lược là truyền thống nào sau đây?",
+        options: [
+          "Gắn bó máu thịt với Nhân dân, sẵn sàng hi sinh bảo vệ tài sản của Nhà nước, tính mạng, tài sản của Nhân dân.",
+          "Tuyệt đối trung thành với Đảng, Nhà nước và Nhân dân; phục tùng sự lãnh đạo, quản lí của cấp ủy, chính quyền địa phương.",
+          "Độc lập, tự chủ, tự lực, tự cường, càng đánh càng mạnh.",
+          "Kiên cường, dũng cảm, mưu trí, sáng tạo, linh hoạt trong chiến đấu và lao động."
+        ],
+        correctIndex: 0,
+        explanation: "LLVT địa phương từ Nhân dân mà ra, vì Nhân dân mà chiến đấu; sự gắn bó máu thịt với Nhân dân là cội nguồn sức mạnh vô địch."
+      },
+      {
+        id: 23,
+        question: "Vì sao lực lượng vũ trang địa phương phải luôn rèn luyện phẩm chất kiên cường, dũng cảm, mưu trí, sáng tạo, linh hoạt?",
+        options: [
+          "Vì lực lượng vũ trang địa phương luôn được trang bị vũ khí hạng nặng, không sợ hi sinh, gian khổ.",
+          "Vì lực lượng vũ trang địa phương luôn chủ động trong mọi tình huống, huấn luyện giỏi, sức sẵn sàng chiến đấu cao.",
+          "Vì lực lượng vũ trang địa phương luôn lấy phương châm tự lực cánh sinh, dựa vào sức mình là chính để chiến đấu chống kẻ địch.",
+          "Vì lực lượng vũ trang địa phương thường hoạt động phân tán nhỏ, lẻ, cài xen với địch trong tình huống khó khăn, biến động khó lường."
+        ],
+        correctIndex: 3,
+        explanation: "Do đặc điểm tác chiến thường phân tán nhỏ lẻ, xen kẽ với địch trong điều kiện khó khăn, đòi hỏi cán bộ chiến sĩ phải kiên cường, dũng cảm, mưu trí, sáng tạo và linh hoạt."
+      },
+      {
+        id: 24,
+        question: "Biểu hiện nào sau đây thể hiện truyền thống “Độc lập tự chủ, tự lực, tự cường, càng đánh càng mạnh” của lực lượng vũ trang địa phương trong tình hình mới?",
+        options: [
+          "Cán bộ, chiến sĩ LLVT địa phương luôn sẵn sàng chiến đấu, hi sinh vì mục tiêu, lí tưởng cao cả của Đảng, của giai cấp, của quân đội.",
+          "LLVT địa phương ngày càng lớn mạnh cả về số lượng, chất lượng, phát triển cả về vũ khí, trang bị và cách đánh.",
+          "Chủ động xây dựng lực lượng hùng mạnh, huấn luyện giỏi, sẵn sàng chiến đấu cao, đấu tranh làm thất bại chiến lược “diễn biến hoà bình”, bạo loạn lật đổ của địch.",
+          "LLVT địa phương vừa chiến đấu, vừa lao động sản xuất, sáng tạo nhiều vũ khí, vận dụng cách đánh du kích linh hoạt."
+        ],
+        correctIndex: 2,
+        explanation: "Trong tình hình mới (thời bình), truyền thống tự lực tự cường được thể hiện qua việc chủ động xây dựng lực lượng vững mạnh, huấn luyện giỏi, sẵn sàng chiến đấu cao để làm thất bại âm mưu “diễn biến hòa bình”, bạo loạn lật đổ."
+      },
+      {
+        id: 25,
+        question: "Trong đợt mưa lũ lịch sử gây ngập lụt nghiêm trọng tại miền Trung, cán bộ, chiến sĩ Bộ Chỉ huy quân sự tỉnh cùng dân quân tự vệ đã dầm mình nhiều ngày đêm cứu dân, vận chuyển lương thực và giúp dân dựng lại nhà cửa. Hoạt động này kế thừa trực tiếp truyền thống nào của lực lượng vũ trang địa phương?",
+        options: [
+          "Đoàn kết quốc tế vô tư, trong sáng với các nước láng giềng.",
+          "Gắn bó máu thịt với Nhân dân, sẵn sàng hi sinh bảo vệ tính mạng, tài sản của Nhân dân.",
+          "Cải tạo địa hình, xây dựng hệ thống địa đạo kiên cố để phòng thủ.",
+          "Phối hợp hiệp đồng tác chiến quy mô lớn với các binh đoàn chủ lực."
+        ],
+        correctIndex: 1,
+        explanation: "Giúp dân phòng chống thiên tai, cứu hộ cứu nạn thể hiện trực tiếp truyền thống gắn bó máu thịt với Nhân dân, sẵn sàng hy sinh bảo vệ tính mạng và tài sản của Nhân dân."
+      },
+      {
+        id: 26,
+        question: "Trong nghệ thuật quân sự của lực lượng vũ trang địa phương, phương châm “bốn tại chỗ” bao gồm những yếu tố nào?",
+        options: [
+          "Chỉ huy tại chỗ, lực lượng tại chỗ, phương tiện tại chỗ, hậu cần tại chỗ.",
+          "Vũ khí tại chỗ, lương thực tại chỗ, chỉ huy tại chỗ, y tế tại chỗ.",
+          "Hậu cần tại chỗ, phòng ngự tại chỗ, y tế tại chỗ, rút lui tại chỗ.",
+          "Chỉ huy tại chỗ, y tế tại chỗ, lương thực tại chỗ, vũ khí tại chỗ."
+        ],
+        correctIndex: 0,
+        explanation: "Phương châm “bốn tại chỗ” chuẩn là: Chỉ huy tại chỗ, lực lượng tại chỗ, phương tiện (vật tư) tại chỗ, hậu cần tại chỗ."
+      },
+      {
+        id: 27,
+        question: "Sở trường tác chiến tiêu biểu của lực lượng vũ trang địa phương là gì?",
+        options: [
+          "Tác chiến hiệp đồng quân, binh chủng trên tất cả các mặt trận.",
+          "Tác chiến phòng không – không quân hiện đại tầm xa.",
+          "Cách đánh du kích, lấy nhỏ đánh lớn, lấy ít địch nhiều.",
+          "Đánh địch ở mọi lúc, mọi nơi, bằng mọi hình thức, vũ khí, phương tiện."
+        ],
+        correctIndex: 2,
+        explanation: "Sở trường tác chiến tiêu biểu của LLVT địa phương là lối đánh du kích, lấy nhỏ đánh lớn, lấy ít địch nhiều, bám trụ địa bàn."
+      },
+      {
+        id: 28,
+        question: "Việc lực lượng vũ trang địa phương tổ chức đánh địch nhỏ lẻ, rộng khắp, thường xuyên, liên tục nhằm mục đích gì?",
+        options: [
+          "Thay thế hoàn toàn bộ đội chủ lực trong việc tiêu diệt các tập đoàn cứ điểm lớn của địch, buộc địch phải rút lui.",
+          "Kìm giữ, chia cắt, căng kéo buộc địch phải phân tán lực lượng và bộc lộ những sơ hở, điểm yếu để ta tiến công.",
+          "Rút toàn bộ lực lượng nòng cốt về hậu phương để bảo toàn lực lượng lâu dài, sẵn sàng chiến đấu.",
+          "Tạo ra thế trận tiến công liên tục, thế xen kẽ cài răng lược, uy hiếp địch ở khắp nơi."
+        ],
+        correctIndex: 1,
+        explanation: "Đánh nhỏ lẻ, rộng khắp, liên tục nhằm kìm giữ, tiêu hao, chia cắt, căng kéo làm địch phân tán lực lượng và bộc lộ sơ hở tạo điều kiện cho bộ đội chủ lực tiêu diệt lớn."
+      },
+      {
+        id: 29,
+        question: "Trong nghệ thuật quân sự của lực lượng vũ trang địa phương, việc quán triệt tư tưởng chiến lược tiến công được thực hiện bằng cách nào?",
+        options: [
+          "Mỗi địa phương là một mặt trận tiến công, mỗi người dân yêu nước là một chiến sĩ, mỗi làng, xã, đường phố là một pháo đài.",
+          "Lấy hành động tiến công là chính, kết hợp phòng ngự chủ động, kiên cường bám trụ, giành và giữ quyền chủ động chiến trường.",
+          "Kìm chân địch ở mọi nơi, làm cho địch bị động, phân tán, tiêu hao lực lượng, tạo thời cơ cho bộ đội chủ lực tiến công và chiến đấu giành thắng lợi.",
+          "Luôn giữ quyền chủ động tiến công, cơ động linh hoạt, bí mật, bất ngờ, đánh nhanh, rút nhanh, có kế hoạch thích hợp, chu đáo."
+        ],
+        correctIndex: 1,
+        explanation: "Tư tưởng chiến lược tiến công được quán triệt qua việc lấy tiến công làm chính, kết hợp phòng ngự chủ động, kiên cường bám trụ để giành và giữ quyền chủ động trên chiến trường."
+      },
+      {
+        id: 30,
+        question: "Hành động nào sau đây thể hiện trách nhiệm thiết thực của học sinh trong việc giữ gìn, phát huy truyền thống quê hương?",
+        options: [
+          "Tích cực tham gia các hoạt động “Đền ơn đáp nghĩa”, chăm sóc nghĩa trang liệt sĩ và tìm hiểu truyền thống lực lượng vũ trang địa phương.",
+          "Chỉ quan tâm học các môn khoa học tự nhiên để phục vụ thi đại học, bỏ qua các hoạt động tìm hiểu lịch sử địa phương.",
+          "Đăng tải các hình ảnh vui đùa thiếu nghiêm túc tại khu di tích lịch sử lên mạng xã hội.",
+          "Né tránh tham gia các buổi nói chuyện truyền thống do Đoàn trường tổ chức vì cho rằng nhàm chán."
+        ],
+        correctIndex: 0,
+        explanation: "Tham gia hoạt động “Đền ơn đáp nghĩa”, chăm sóc nghĩa trang liệt sĩ, tìm hiểu truyền thống địa phương là những việc làm thiết thực và ý nghĩa nhất của học sinh."
+      },
+      {
+        id: 31,
+        question: "Khi phát hiện một tài khoản mạng xã hội đăng bài xuyên tạc, bôi nhọ truyền thống anh hùng của quê hương và nhà trường, học sinh cần thực hiện hành động nào?",
+        options: [
+          "Chia sẻ bài viết đó cho nhiều người cùng vào bình luận, nhận diện vấn đề.",
+          "Kêu gọi bạn bè cùng nhau chia sẻ bài viết đó để tăng lượt tương tác.",
+          "Kịp thời phản ánh với nhà trường, chính quyền địa phương và không chia sẻ, lan truyền thông tin sai trái đó.",
+          "Xoá tài khoản mạng xã hội của mình để không phải nhìn thấy thông tin đó nữa."
+        ],
+        correctIndex: 2,
+        explanation: "Không tiếp tay lan truyền thông tin sai sự thật và kịp thời báo cáo cho nhà trường hoặc cơ quan chức năng xử lý theo quy định."
+      },
+      {
+        id: 32,
+        question: "Trong buổi sinh hoạt lớp, một bạn cho rằng: “Thời bình hội nhập quốc tế rồi, học sinh chỉ cần học giỏi ngoại ngữ và công nghệ, không cần mất thời gian tìm hiểu truyền thống đánh giặc giữ nước của địa phương nữa”. Nếu là lớp trưởng, em sẽ dùng lập luận nào sau đây để thuyết phục bạn?",
+        options: [
+          "Tìm hiểu truyền thống địa phương là quy định bắt buộc mỗi học sinh đều phải thực hiện để thể hiện tình yêu quê hương, đất nước.",
+          "Truyền thống đánh giặc giữ nước của địa phương là nội dung cần thiết đối với những bạn có nguyện vọng thi vào các trường quân đội, công an.",
+          "Việc học ngoại ngữ và công nghệ là điều kiện cần giúp ích gì cho sự nghiệp xây dựng và bảo vệ Tổ quốc hiện nay.",
+          "Truyền thống quê hương là cội nguồn sức mạnh tinh thần, hun đúc lòng yêu nước và bản lĩnh để thế hệ trẻ hội nhập vững vàng mà không bị hoà tan."
+        ],
+        correctIndex: 3,
+        explanation: "Lập luận thuyết phục nhất là khẳng định giá trị tinh thần: hội nhập nhưng không hòa tan nhờ giữ vững bản sắc, lòng yêu nước và bản lĩnh từ truyền thống quê hương."
+      },
+      {
+        id: 33,
+        question: "Chọn từ thích hợp điền vào chỗ trống: “Ngắm bắn là xác định ............. cho súng để đưa quỹ đạo đường đạn đi qua điểm định bắn trúng trên mục tiêu”.",
+        options: [
+          "Góc bắn và hướng bắn.",
+          "Tốc độ đầu đạn và tầm bắn thẳng.",
+          "Hướng bắn và điều chỉnh thước ngắm.",
+          "Chiều cao đường đạn và cự li bắn."
+        ],
+        correctIndex: 0,
+        explanation: "Định nghĩa chuẩn: Ngắm bắn là xác định góc bắn và hướng bắn cho súng để đưa quỹ đạo đường đạn đi qua điểm định bắn trúng trên mục tiêu."
+      },
+      {
+        id: 34,
+        question: "Đường thẳng từ mắt người ngắm qua điểm chính giữa mép trên khe ngắm đến điểm chính giữa mép trên đầu ngắm được gọi là gì?",
+        options: [
+          "Đường ngắm đúng.",
+          "Đường đạn cơ bản.",
+          "Đường đạn đúng.",
+          "Đường ngắm cơ bản."
+        ],
+        correctIndex: 3,
+        explanation: "Đường ngắm cơ bản là đường thẳng từ mắt người ngắm qua chính giữa mép trên khe ngắm đến chính giữa mép trên đầu ngắm."
+      },
+      {
+        id: 35,
+        question: "Điểm được xác định trước, sao cho khi ngắm vào đó để bắn thì quỹ đạo của đường đạn đi qua điểm định bắn trúng trên mục tiêu gọi là gì?",
+        options: [
+          "Điểm chạm trung bình.",
+          "Điểm ngắm đúng.",
+          "Điểm định bắn trúng.",
+          "Điểm ngắm cơ bản."
+        ],
+        correctIndex: 1,
+        explanation: "Điểm ngắm đúng là điểm được xác định trước sao cho khi ngắm vào đó để bắn, quỹ đạo đường đạn sẽ đi qua điểm định bắn trúng trên mục tiêu."
+      },
+      {
+        id: 36,
+        question: "Đường ngắm đúng là đường ngắm cơ bản được dóng vào điểm ngắm đã xác định với điều kiện nào sau đây?",
+        options: [
+          "Khẩu súng được đặt trên bệ bắn.",
+          "Cự li bắn không quá 100 mét.",
+          "Mặt súng phải thăng bằng.",
+          "Đường ngắm cơ bản phải chính xác."
+        ],
+        correctIndex: 2,
+        explanation: "Đường ngắm đúng là đường ngắm cơ bản được dóng vào điểm ngắm đã xác định với điều kiện mặt súng phải thăng bằng."
+      },
+      {
+        id: 37,
+        question: "Điểm khác biệt cốt lõi giữa “Đường ngắm đúng” và “Đường ngắm cơ bản” là gì?",
+        options: [
+          "Đường ngắm cơ bản chỉ có trên súng tiểu liên AK, còn đường ngắm đúng có trên mọi loại súng.",
+          "Đường ngắm cơ bản chỉ xác định mối quan hệ giữa mắt – khe ngắm – đầu ngắm, còn đường ngắm đúng là đưa đường ngắm cơ bản được dóng vào điểm ngắm đã xác định và mặt súng phải thăng bằng.",
+          "Đường ngắm cơ bản phụ thuộc vào cự li mục tiêu, điều kiện mặt súng còn đường ngắm đúng thì phụ thuộc vào điểm định bắn trên mục tiêu.",
+          "Đường ngắm cơ bản đòi hỏi mặt súng phải thăng bằng, điểm ngắm chính xác; còn đường ngắm đúng thì xác định mối quan hệ giữa mắt – khe ngắm – đầu ngắm."
+        ],
+        correctIndex: 1,
+        explanation: "Đường ngắm cơ bản chỉ xét 3 điểm (mắt - khe ngắm - đầu ngắm), trong khi đường ngắm đúng bổ sung thêm yếu tố dóng vào điểm ngắm đã xác định và điều kiện mặt súng thăng bằng."
+      },
+      {
+        id: 38,
+        question: "Khi người bắn đã có đường ngắm cơ bản chính xác, mặt súng thăng bằng, nhưng chọn điểm ngắm lệch sang trái so với điểm ngắm đúng thì điểm chạm trên mục tiêu sẽ như thế nào?",
+        options: [
+          "Lệch sang phải so với điểm định bắn trúng.",
+          "Thấp hơn so với điểm định bắn trúng.",
+          "Cao hơn so với điểm định bắn trúng.",
+          "Lệch sang trái so với điểm định bắn trúng."
+        ],
+        correctIndex: 3,
+        explanation: "Khi đường ngắm cơ bản đúng và mặt súng thăng bằng, điểm ngắm lệch về phía nào thì điểm chạm của đạn trên mục tiêu sẽ lệch về phía đó (trái -> trái)."
+      },
+      {
+        id: 39,
+        question: "Trong lúc ngắm bắn súng tiểu liên AK, một học sinh lấy điểm chính giữa mép trên đầu ngắm vừa cao hơn vừa lệch sang phải so với điểm chính giữa mép trên khe ngắm (các yếu tố khác bảo đảm đúng). Điểm chạm của đạn trên bia sẽ rơi vào vị trí nào so với điểm định bắn trúng?",
+        options: [
+          "Vừa thấp hơn vừa lệch sang trái.",
+          "Vừa cao hơn vừa lệch sang trái.",
+          "Vừa cao hơn vừa lệch sang phải.",
+          "Vừa thấp hơn vừa lệch sang phải."
+        ],
+        correctIndex: 2,
+        explanation: "Trong ngắm bắn, đầu ngắm sai lệch về hướng nào so với khe ngắm thì điểm chạm trên bia sẽ lệch về cùng hướng đó. Đầu ngắm cao hơn -> đạn cao hơn; đầu ngắm lệch phải -> đạn lệch phải."
+      },
+      {
+        id: 40,
+        question: "Khi kiểm tra bắn đạn thật bia số 4, giáo viên phát hiện cả 3 vết đạn của một học sinh chụm lại ở vị trí lệch sang phải và thấp xuống so với điểm định bắn trúng, mặc dù kiểm tra trước đó học sinh đã lấy đường ngắm cơ bản và chọn điểm ngắm hoàn toàn chính xác. Nguyên nhân dẫn đến lỗi này và cách khắc phục phù hợp là gì?",
+        options: [
+          "Do mặt súng bị nghiêng sang phải khi bóp cò, cần giữ mặt súng thăng bằng.",
+          "Do học sinh lấy đường ngắm quá thấp; mặt súng bị nghiêng sang phải.",
+          "Do học sinh nín thở quá lâu; đường ngắm thấp và mặt súng cần giữ thăng bằng.",
+          "Do mặt súng bị nghiêng sang trái; cần xoay báng súng sang phải để cân bằng, súng nằm trên đường thẳng."
+        ],
+        correctIndex: 0,
+        explanation: "Khi mặt súng bị nghiêng về bên nào thì điểm chạm trên mục tiêu sẽ vừa lệch về bên đó vừa thấp xuống. Do đó đạn lệch phải và thấp là do mặt súng bị nghiêng sang phải."
+      }
+    ];
+
+    const LABELS = ['A', 'B', 'C', 'D'];
+    const EXAM_DURATION_SECONDS = 45 * 60; // 45 phút
+
+    // State
+    let currentMode = null; // 'practice' | 'exam'
+    let quizData = [];      // Danh sách câu hỏi đã xáo trộn
+    let userAnswers = {};   // { questionIndex: selectedOptionIndex }
+    let currentIndex = 0;
+    let isSubmitted = false;
+    let timerInterval = null;
+    let timeLeft = EXAM_DURATION_SECONDS;
+
+    // Thuật toán xáo trộn Fisher-Yates
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Chuẩn bị đề thi đã xáo trộn cả câu hỏi và đáp án
+    function buildShuffledQuiz() {
+      const shuffledQs = shuffleArray(RAW_QUESTIONS);
+      return shuffledQs.map((q) => {
+        const wrappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        const shuffledOptions = shuffleArray(wrappedOptions);
+        const newCorrectIndex = shuffledOptions.findIndex((o) => o.isCorrect);
+        return {
+          id: q.id,
+          question: q.question,
+          options: shuffledOptions.map((o) => o.text),
+          correctIndex: newCorrectIndex,
+          explanation: q.explanation
+        };
+      });
+    }
+
+    // Bắt đầu làm bài
+    function startQuiz(mode) {
+      currentMode = mode;
+      quizData = buildShuffledQuiz();
+      userAnswers = {};
+      currentIndex = 0;
+      isSubmitted = false;
+
+      // Clear timer cũ nếu có
+      clearInterval(timerInterval);
+      timerInterval = null;
+
+      // Cập nhật UI
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('headerControls').classList.remove('hidden');
+      document.getElementById('resultBanner').classList.add('hidden');
+      document.getElementById('submitBtnBottom').classList.remove('hidden');
+      document.getElementById('submitBtnSidebar').classList.remove('hidden');
+
+      const modeBadge = document.getElementById('modeBadge');
+      const timerBox = document.getElementById('timerBox');
+
+      if (mode === 'practice') {
+        modeBadge.textContent = 'Thi thử (Luyện tập)';
+        modeBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800';
+        timerBox.classList.add('hidden');
+      } else {
+        modeBadge.textContent = 'Thi thật (45 phút)';
+        modeBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-navy-100 text-navy-800';
+        timerBox.classList.remove('hidden');
+        timeLeft = EXAM_DURATION_SECONDS;
+        updateTimerUI();
+        timerInterval = setInterval(tickTimer, 1000);
+      }
+
+      renderQuestionGrid();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartSameMode() {
+      startQuiz(currentMode);
+    }
+
+    function tickTimer() {
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        submitQuiz(true);
+        return;
+      }
+      timeLeft--;
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(timeLeft / 60);
+      const s = timeLeft % 60;
+      const timerText = document.getElementById('timerText');
+      timerText.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const timerBox = document.getElementById('timerBox');
+      if (timeLeft <= 300) { // Dưới 5 phút
+        timerBox.classList.add('text-red-400', 'border-red-500/60');
+        timerBox.classList.remove('text-amber-300', 'border-navy-600');
+      } else {
+        timerBox.classList.remove('text-red-400', 'border-red-500/60');
+        timerBox.classList.add('text-amber-300', 'border-navy-600');
+      }
+    }
+
+    // Render bảng 40 câu hỏi
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+
+      quizData.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.textContent = idx + 1;
+        btn.onclick = () => goToQuestion(idx);
+
+        const isCurrent = idx === currentIndex;
+        const hasAnswered = userAnswers[idx] !== undefined;
+        const isCorrect = hasAnswered && userAnswers[idx] === q.correctIndex;
+
+        let classes = 'h-9 rounded-lg text-xs font-bold transition flex items-center justify-center border ';
+
+        if (currentMode === 'practice' && hasAnswered) {
+          classes += isCorrect
+            ? 'bg-emerald-500 text-white border-emerald-600 '
+            : 'bg-red-500 text-white border-red-600 ';
+        } else if (isSubmitted) {
+          if (!hasAnswered) {
+            classes += 'bg-slate-200 text-slate-600 border-slate-300 ';
+          } else {
+            classes += isCorrect
+              ? 'bg-emerald-500 text-white border-emerald-600 '
+              : 'bg-red-500 text-white border-red-600 ';
+          }
+        } else if (hasAnswered) {
+          classes += 'bg-navy-700 text-white border-navy-800 ';
+        } else {
+          classes += 'bg-white text-navy-700 border-navy-200 hover:bg-navy-50 ';
+        }
+
+        if (isCurrent) {
+          classes += 'ring-2 ring-offset-1 ring-amber-400 scale-105 z-10 ';
+        }
+
+        btn.className = classes;
+        grid.appendChild(btn);
+      });
+
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById('progressText').textContent = `${answeredCount}/${quizData.length}`;
+      document.getElementById('progressBar').style.width = `${(answeredCount / quizData.length) * 100}%`;
+    }
+
+    // Render câu hỏi hiện tại
+    function renderCurrentQuestion() {
+      const q = quizData[currentIndex];
+      document.getElementById('currentQBadge').textContent = `Câu ${currentIndex + 1} / ${quizData.length}`;
+      document.getElementById('questionText').textContent = q.question;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      const selectedIdx = userAnswers[currentIndex];
+      const showFeedback = (currentMode === 'practice' && selectedIdx !== undefined) || isSubmitted;
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        const isSelected = selectedIdx === idx;
+        const isCorrectOpt = idx === q.correctIndex;
+
+        let cardClass = 'option-card w-full text-left p-4 rounded-xl border-2 flex items-start space-x-3.5 ';
+        let labelClass = 'w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm flex-shrink-0 transition ';
+
+        if (showFeedback) {
+          cardClass += 'disabled-opt cursor-default ';
+          if (isCorrectOpt) {
+            cardClass += 'bg-emerald-50 border-emerald-500 text-emerald-950 ';
+            labelClass += 'bg-emerald-500 text-white ';
+          } else if (isSelected && !isCorrectOpt) {
+            cardClass += 'bg-red-50 border-red-500 text-red-950 ';
+            labelClass += 'bg-red-500 text-white ';
+          } else {
+            cardClass += 'bg-slate-50 border-slate-200 text-slate-500 opacity-75 ';
+            labelClass += 'bg-slate-200 text-slate-600 ';
+          }
+        } else {
+          if (isSelected) {
+            cardClass += 'bg-navy-50 border-navy-700 text-navy-900 shadow-sm ';
+            labelClass += 'bg-navy-800 text-white ';
+          } else {
+            cardClass += 'bg-white border-navy-100 hover:border-navy-400 hover:bg-navy-50/50 text-navy-800 ';
+            labelClass += 'bg-navy-100 text-navy-700 ';
+          }
+        }
+
+        btn.className = cardClass;
+        btn.disabled = showFeedback;
+        btn.onclick = () => selectOption(idx);
+
+        btn.innerHTML = `
+          <span class="${labelClass}">${LABELS[idx]}</span>
+          <span class="text-sm sm:text-base font-medium leading-relaxed pt-0.5 flex-grow">${optText}</span>
+        `;
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Explanation box
+      const expBox = document.getElementById('explanationBox');
+      const expIcon = document.getElementById('explanationIcon');
+      const expTitle = document.getElementById('explanationTitle');
+      const expText = document.getElementById('explanationText');
+
+      if (showFeedback) {
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-red-50', 'border-red-200', 'bg-slate-50', 'border-slate-200');
+        const isUserCorrect = selectedIdx === q.correctIndex;
+        const correctLabel = LABELS[q.correctIndex];
+
+        if (selectedIdx === undefined) {
+          expBox.classList.add('bg-slate-50', 'border-slate-300');
+          expIcon.innerHTML = `<svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+          expTitle.className = 'font-bold mb-1 text-slate-700';
+          expTitle.textContent = `Bạn chưa chọn đáp án. Đáp án đúng là ${correctLabel}.`;
+        } else if (isUserCorrect) {
+          expBox.classList.add('bg-emerald-50', 'border-emerald-300');
+          expIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+          expTitle.className = 'font-bold mb-1 text-emerald-800';
+          expTitle.textContent = `Chính xác! Đáp án đúng là ${correctLabel}.`;
+        } else {
+          expBox.classList.add('bg-red-50', 'border-red-300');
+          expIcon.innerHTML = `<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+          expTitle.className = 'font-bold mb-1 text-red-800';
+          expTitle.textContent = `Chưa chính xác! Bạn chọn ${LABELS[selectedIdx]}, đáp án đúng là ${correctLabel}.`;
+        }
+        expText.textContent = `Giải thích: ${q.explanation}`;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Navigation buttons state
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').disabled = currentIndex === quizData.length - 1;
+    }
+
+    function selectOption(optIdx) {
+      if (isSubmitted) return;
+      if (currentMode === 'practice' && userAnswers[currentIndex] !== undefined) return;
+
+      userAnswers[currentIndex] = optIdx;
+      renderCurrentQuestion();
+      renderQuestionGrid();
+    }
+
+    function goToQuestion(idx) {
+      currentIndex = idx;
+      renderCurrentQuestion();
+      renderQuestionGrid();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentQuestion();
+        renderQuestionGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizData.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+        renderQuestionGrid();
+      }
+    }
+
+    // Xác nhận nộp bài
+    function confirmSubmit() {
+      if (isSubmitted) return;
+      const answeredCount = Object.keys(userAnswers).length;
+      const remaining = quizData.length - answeredCount;
+
+      if (remaining > 0) {
+        openModal(
+          'Xác nhận nộp bài',
+          `Bạn còn ${remaining} câu hỏi chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`,
+          () => {
+            closeModal();
+            submitQuiz(false);
+          }
+        );
+      } else {
+        openModal(
+          'Xác nhận nộp bài',
+          'Bạn đã hoàn thành tất cả 40 câu hỏi. Bạn có muốn nộp bài để xem điểm và lời giải chi tiết?',
+          () => {
+            closeModal();
+            submitQuiz(false);
+          }
+        );
+      }
+    }
+
+    // Chấm điểm & hiển thị kết quả
+    function submitQuiz(autoSubmitted = false) {
+      isSubmitted = true;
+      clearInterval(timerInterval);
+      timerInterval = null;
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      quizData.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans === undefined) {
+          unanswered++;
+        } else if (ans === q.correctIndex) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const score = Math.round(correct * 0.25 * 100) / 100;
+
+      document.getElementById('finalScoreText').textContent = score.toFixed(2);
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statUnanswered').textContent = unanswered;
+
+      const heading = document.getElementById('resultHeading');
+      const subtext = document.getElementById('resultSubtext');
+      heading.textContent = autoSubmitted ? 'Hết giờ! Hệ thống đã tự động nộp bài' : 'Đã nộp bài thành công!';
+
+      if (score >= 8) {
+        subtext.textContent = 'Xuất sắc! Bạn nắm rất vững kiến thức GDQPAN lớp 12.';
+      } else if (score >= 6.5) {
+        subtext.textContent = 'Khá tốt! Hãy xem lại các câu sai để đạt điểm tối đa nhé.';
+      } else if (score >= 5) {
+        subtext.textContent = 'Đạt yêu cầu! Bạn nên ôn luyện thêm ở chế độ Thi thử.';
+      } else {
+        subtext.textContent = 'Cần cố gắng hơn! Hãy bấm "Làm lại" hoặc xem kỹ phần giải thích bên dưới.';
+      }
+
+      document.getElementById('resultBanner').classList.remove('hidden');
+      document.getElementById('submitBtnBottom').classList.add('hidden');
+      document.getElementById('submitBtnSidebar').classList.add('hidden');
+
+      renderQuestionGrid();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Quay lại trang chủ
+    function confirmGoHome() {
+      const inQuiz = !document.getElementById('quizScreen').classList.contains('hidden');
+      if (inQuiz && !isSubmitted) {
+        openModal(
+          'Quay lại trang chủ?',
+          'Tiến trình làm bài hiện tại sẽ không được lưu. Bạn có chắc chắn muốn quay lại trang chủ?',
+          () => {
+            closeModal();
+            goHome();
+          }
+        );
+      } else {
+        goHome();
+      }
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('headerControls').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Modal helper
+    function openModal(title, message, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.onclick = onConfirm;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    }
+
+    // Hỗ trợ phím mũi tên trái/phải để chuyển câu
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('quizScreen').classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') nextQuestion();
+      if (e.key === 'ArrowLeft') prevQuestion();
+    });
+  </script>
+</body>
+</html>
